@@ -1,0 +1,2786 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Jenit Cisy Joseph - Computer Science and Data Science Portfolio">
+
+    <title>Jenit Cisy Joseph | Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ==============================
+           GLOBAL STYLES
+        ============================== */
+
+        :root {
+            --background: #f8f6f2;
+            --white: #ffffff;
+            --text: #20232e;
+            --muted: #656674;
+            --primary: #51408a;
+            --accent: #7560b4;
+            --light: #eeeaf7;
+            --border: #e1dce9;
+            --dark: #29243c;
+            --alternate: #f0edf5;
+            --shadow: 0 10px 35px rgba(41, 36, 60, 0.07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: "DM Sans", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3 {
+            font-family: "Manrope", Arial, sans-serif;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: min(1150px, 90%);
+            margin: auto;
+        }
+
+        section {
+            padding: 85px 0;
+        }
+
+        .alternate {
+            background: var(--alternate);
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4vw, 46px);
+            letter-spacing: -1.5px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .section-description {
+            font-size: 15px;
+            color: var(--muted);
+            max-width: 650px;
+            margin-bottom: 32px;
+        }
+
+
+        /* ==============================
+           NAVIGATION BAR
+        ============================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(248, 246, 242, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 76px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: "Manrope", sans-serif;
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links .nav-contact {
+            background: var(--dark);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .menu-toggle {
+            display: none;
+            padding: 6px 13px;
+            background: var(--white);
+            color: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 22px;
+        }
+
+
+        /* ==============================
+           HERO SECTION
+        ============================== */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(
+                ellipse at top right,
+                #e9e3f9,
+                transparent 60%
+            );
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.85fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 12px;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 7vw, 85px);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -4px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero-role {
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            max-width: 560px;
+            color: var(--muted);
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 13px 23px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-primary {
+            color: white;
+            background: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #3e306d;
+        }
+
+        .btn-secondary {
+            border-color: var(--border);
+            background: var(--white);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+        }
+
+        .availability {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 25px;
+        }
+
+        .availability::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: #2c9468;
+            border-radius: 50%;
+        }
+
+
+        /* ==============================
+           PROFILE CARD
+        ============================== */
+
+        .hero-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--dark);
+            color: white;
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(81, 64, 138, 0.15);
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            display: grid;
+            place-items: center;
+            background: #dcd1f5;
+            color: #362859;
+            border-radius: 20px;
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 26px;
+        }
+
+        .hero-card h3 {
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .profile-subtitle {
+            color: #c8bfdc;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .profile-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 13px;
+        }
+
+        .profile-info span {
+            color: #c8bfdc;
+        }
+
+        .profile-info strong {
+            font-weight: 500;
+            text-align: right;
+        }
+
+
+        /* ==============================
+           STATISTICS
+        ============================== */
+
+        .statistics-section {
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 30px 0;
+        }
+
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            padding: 10px 25px;
+            border-left: 1px solid var(--border);
+        }
+
+        .stat-card:first-child {
+            border-left: none;
+            padding-left: 0;
+        }
+
+        .stat-card h3 {
+            color: var(--primary);
+            font-size: 35px;
+            font-weight: 800;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* ==============================
+           ABOUT ME
+        ============================== */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            align-items: start;
+            gap: 65px;
+        }
+
+        .about-note {
+            padding-left: 20px;
+            border-left: 3px solid var(--primary);
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 500;
+            margin-top: 25px;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+
+        /* ==============================
+           TECHNICAL SKILLS
+        ============================== */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .skill-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            min-width: 0;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .skill-icon {
+            display: inline-grid;
+            place-items: center;
+            min-width: 45px;
+            height: 45px;
+            padding: 0 10px;
+            background: var(--light);
+            color: var(--primary);
+            border-radius: 10px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .skill-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .tags span {
+            background: var(--light);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 6px;
+            overflow-wrap: anywhere;
+        }
+
+
+        /* ==============================
+           PROFESSIONAL EXPERIENCE
+        ============================== */
+
+        .experience-card {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 40px;
+            padding: 35px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .experience-card h3 {
+            font-size: 27px;
+            margin: 12px 0;
+        }
+
+        .organisation {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .date {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .experience-card ul {
+            padding-left: 20px;
+        }
+
+        .experience-card li {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .experience-card li::marker {
+            color: var(--primary);
+        }
+
+
+        /* ==============================
+           FEATURED PROJECTS
+        ============================== */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            min-width: 0;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .project-visual {
+            min-height: 255px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .ml-visual {
+            background: var(--dark);
+            color: white;
+        }
+
+        .visual-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .metric {
+            margin-bottom: 20px;
+        }
+
+        .metric-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .metric-heading strong {
+            color: #e1d1ff;
+            font-size: 22px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.17);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .recall-bar {
+            height: 100%;
+            width: 93%;
+            background: #cbb5ff;
+        }
+
+        .auc-bar {
+            height: 100%;
+            width: 95.4%;
+            background: #cbb5ff;
+        }
+
+        .ml-visual small {
+            color: #d6cde5;
+            font-size: 12px;
+        }
+
+        .hydration-visual {
+            background: #e1f1f4;
+            color: #174b59;
+            text-align: center;
+            align-items: center;
+        }
+
+        .water-icon {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 12px;
+        }
+
+        .hydration-visual h3 {
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .hydration-visual p {
+            font-size: 14px;
+            color: #365e68;
+        }
+
+        .water-preview {
+            margin-top: 18px;
+            font-size: 12px;
+        }
+
+        .water-preview strong {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .water-progress {
+            width: 200px;
+            max-width: 100%;
+            height: 8px;
+            background: #badde3;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 7px;
+        }
+
+        .water-progress div {
+            width: 75%;
+            height: 100%;
+            background: #147a8e;
+        }
+
+        .project-content {
+            padding: 28px;
+        }
+
+        .project-category {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .project-content h3 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+
+        /* ==============================
+           TECHNICAL ASSIGNMENTS
+        ============================== */
+
+        .assignment-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 50px 0 24px;
+        }
+
+        .assignment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .assignment-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+            transition: 0.3s;
+        }
+
+        .assignment-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .technology {
+            display: inline-block;
+            background: var(--light);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .assignment-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .assignment-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .assignment-card .tags {
+            margin-bottom: 18px;
+        }
+
+        .project-link {
+            margin-top: auto;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            padding-top: 12px;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+
+        /* ==============================
+           EDUCATION
+        ============================== */
+
+        .education-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .education-card {
+            display: grid;
+            grid-template-columns: 160px 1fr auto;
+            align-items: start;
+            gap: 25px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 13px;
+        }
+
+        .education-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .education-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .grade {
+            color: var(--primary);
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .status {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--light);
+            border-radius: 6px;
+            padding: 5px 12px;
+        }
+
+
+        /* ==============================
+           CERTIFICATIONS
+        ============================== */
+
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .certificate-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: var(--white);
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .certificate-icon {
+            display: grid;
+            place-items: center;
+            background: var(--light);
+            color: var(--primary);
+            border-radius: 10px;
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .certificate-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .certificate-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* ==============================
+           CONTACT SECTION
+        ============================== */
+
+        .contact {
+            background: var(--dark);
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .contact .section-label {
+            color: #d6c6fd;
+        }
+
+        .contact h2 {
+            font-size: clamp(36px, 5vw, 55px);
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .contact-description {
+            font-size: 15px;
+            color: #d1c8df;
+            margin-bottom: 25px;
+        }
+
+        .contact-links {
+            display: grid;
+            gap: 14px;
+        }
+
+        .contact-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.17);
+            border-radius: 10px;
+            padding: 18px;
+            min-width: 0;
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.13);
+        }
+
+        .contact-card h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .contact-card p {
+            font-size: 13px;
+            color: #d1c8df;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-arrow {
+            font-size: 23px;
+            flex-shrink: 0;
+            color: #d6c6fd;
+        }
+
+
+        /* ==============================
+           FOOTER
+        ============================== */
+
+        footer {
+            background: var(--white);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-content {
+            padding: 23px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 15px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-content a:hover {
+            color: var(--primary);
+        }
+
+
+        /* ==============================
+           TABLET RESPONSIVE DESIGN
+        ============================== */
+
+        @media (max-width: 1000px) {
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .hero-grid {
+                gap: 35px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .experience-card {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .education-card {
+                grid-template-columns: 130px 1fr auto;
+            }
+
+        }
+
+
+        /* ==============================
+           MOBILE RESPONSIVE DESIGN
+        ============================== */
+
+        @media (max-width: 800px) {
+
+            section {
+                padding: 60px 0;
+            }
+
+            .navbar {
+                min-height: 65px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--background);
+                border-bottom: 1px solid var(--border);
+                padding: 24px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-grid,
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 35px;
+            }
+
+            .hero h1 {
+                font-size: clamp(45px, 10vw, 65px);
+                letter-spacing: -2.5px;
+            }
+
+            .projects-grid,
+            .certificate-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .education-card {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+            }
+
+            .grade,
+            .status {
+                width: fit-content;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .skills-grid,
+            .assignment-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .hero-card,
+            .skill-card,
+            .experience-card,
+            .project-content,
+            .assignment-card {
+                padding: 22px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .profile-info {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .profile-info strong {
+                text-align: left;
+            }
+
+            .stat-card {
+                padding: 8px 10px;
+            }
+
+            .stat-card h3 {
+                font-size: 28px;
+            }
+
+            .stat-card p {
+                font-size: 11px;
+            }
+
+            .project-visual {
+                padding: 23px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+
+
+        /* ==============================
+           ACCESSIBILITY
+        ============================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+
+        }
+
+
+        /* ==============================
+           PRINT / SAVE AS PDF
+        ============================== */
+
+        @media print {
+
+            header,
+            .hero-buttons,
+            .print-button,
+            .footer-content a {
+                display: none;
+            }
+
+            section {
+                padding: 20px 0;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .project-card,
+            .certificate-card,
+            .education-card,
+            .experience-card {
+                break-inside: avoid;
+            }
+
+            .hero-card,
+            .project-visual,
+            .contact {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- ==============================
+         NAVIGATION BAR
+    ============================== -->
+
+    <header>
+
+        <nav class="container navbar" aria-label="Main navigation">
+
+            <a href="#home" class="logo">
+                jenit<span>.</span>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    aria-controls="navLinks"
+                    aria-expanded="false"
+                    type="button">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li><a href="#about">About</a></li>
+
+                <li><a href="#skills">Skills</a></li>
+
+                <li><a href="#experience">Experience</a></li>
+
+                <li><a href="#projects">Projects</a></li>
+
+                <li><a href="#education">Education</a></li>
+
+                <li><a href="#certifications">Certifications</a></li>
+
+                <li>
+                    <a href="#contact" class="nav-contact">
+                        Let's Connect ↗
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- ==============================
+             HERO SECTION
+        ============================== -->
+
+        <section class="hero" id="home">
+
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <span class="hero-label">
+                        COMPUTER SCIENCE UNDERGRADUATE
+                    </span>
+
+                    <h1>
+                        Hi, I'm Jenit<br>
+                        <span>Cisy Joseph.</span>
+                    </h1>
+
+                    <p class="hero-role">
+                        Computer Science · Data Science
+                    </p>
+
+                    <p class="hero-description">
+
+                        I explore how data and technology can
+                        solve real problems, from machine learning
+                        models to thoughtful, user-friendly
+                        web applications.
+
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#projects"
+                           class="btn btn-primary">
+
+                            Explore My Work ↗
+
+                        </a>
+
+                        <a href="https://github.com/jenitcissyjoseph12-glitch"
+                           class="btn btn-secondary"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            GitHub ↗
+
+                        </a>
+
+                    </div>
+
+                    <p class="availability">
+
+                        Open to entry-level opportunities
+
+                    </p>
+
+                </div>
+
+
+                <!-- Profile Card -->
+
+                <div class="hero-card">
+
+                    <div class="avatar">JC</div>
+
+                    <h3>Jenit Cisy Joseph</h3>
+
+                    <p class="profile-subtitle">
+
+                        Aspiring IT Professional
+
+                    </p>
+
+                    <div class="profile-info">
+
+                        <span>Currently</span>
+
+                        <strong>B.Sc. Computer Science</strong>
+
+                    </div>
+
+                    <div class="profile-info">
+
+                        <span>Specialisation</span>
+
+                        <strong>Data Science</strong>
+
+                    </div>
+
+                    <div class="profile-info">
+
+                        <span>Training</span>
+
+                        <strong>ICT Academy of Kerala</strong>
+
+                    </div>
+
+                    <div class="profile-info">
+
+                        <span>Interests</span>
+
+                        <strong>Data · Web · UI/UX</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             STATISTICS
+        ============================== -->
+
+        <section class="statistics-section">
+
+            <div class="container statistics">
+
+                <div class="stat-card">
+
+                    <h3>02</h3>
+
+                    <p>Academic Projects</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h3>05</h3>
+
+                    <p>Certifications</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h3>04</h3>
+
+                    <p>Technical Assignments</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             ABOUT ME
+        ============================== -->
+
+        <section id="about">
+
+            <div class="container about-grid">
+
+                <div>
+
+                    <p class="section-label">About Me</p>
+
+                    <h2 class="section-title">
+
+                        Curiosity meets<br>
+                        practical learning.
+
+                    </h2>
+
+                    <p class="about-note">
+
+                        Building useful applications,
+                        exploring data and growing through
+                        hands-on experience.
+
+                    </p>
+
+                </div>
+
+                <div class="about-content">
+
+                    <p>
+
+                        I am a final-year B.Sc. Computer Science
+                        student specialising in Data Science at
+                        Assumption College (Autonomous).
+                        I have foundational knowledge of
+                        programming, data analysis and machine
+                        learning.
+
+                    </p>
+
+                    <p>
+
+                        During my AI/ML training at ICT Academy
+                        of Kerala, I contributed to a team project
+                        that developed and evaluated a Random
+                        Forest model for predicting COVID-19
+                        patient mortality.
+
+                    </p>
+
+                    <p>
+
+                        I also developed HydraSmart, a web-based
+                        application for recording daily water
+                        intake and tracking hydration progress.
+
+                    </p>
+
+                    <p>
+
+                        My interests include data science,
+                        web development and UI/UX design.
+                        I am open to entry-level opportunities
+                        where I can apply my technical skills,
+                        learn new technologies and grow
+                        professionally.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             TECHNICAL SKILLS
+        ============================== -->
+
+        <section class="alternate" id="skills">
+
+            <div class="container">
+
+                <p class="section-label">
+
+                    Technical Skills
+
+                </p>
+
+                <h2 class="section-title">
+
+                    My technical toolkit.
+
+                </h2>
+
+                <p class="section-description">
+
+                    Programming languages, technologies and
+                    tools I have studied and used throughout
+                    my learning journey.
+
+                </p>
+
+                <div class="skills-grid">
+
+
+                    <!-- Programming -->
+
+                    <article class="skill-card">
+
+                        <span class="skill-icon">
+                            &lt;/&gt;
+                        </span>
+
+                        <h3>Programming Languages</h3>
+
+                        <p>
+
+                            Foundational programming skills
+                            and logical problem-solving.
+
+                        </p>
+
+                        <div class="tags">
+
+                            <span>Python</span>
+
+                            <span>Java</span>
+
+                            <span>C</span>
+
+                            <span>SQL</span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Machine Learning -->
+
+                    <article class="skill-card">
+
+                        <span class="skill-icon">ML</span>
+
+                        <h3>Machine Learning</h3>
+
+                        <p>
+
+                            Fundamentals of predictive
+                            models and performance evaluation.
+
+                        </p>
+
+                        <div class="tags">
+
+                            <span>ML Fundamentals</span>
+
+                            <span>Random Forest</span>
+
+                            <span>Scikit-learn</span>
+
+                            <span>Classification</span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Web Development -->
+
+                    <article class="skill-card">
+
+                        <span class="skill-icon">WEB</span>
+
+                        <h3>Web Technologies</h3>
+
+                        <p>
+
+                            Building structured, responsive
+                            and user-friendly web interfaces.
+
+                        </p>
+
+                        <div class="tags">
+
+                            <span>HTML5</span>
+
+                            <span>CSS3</span>
+
+                            <span>JavaScript</span>
+
+                            <span>Responsive Design</span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Database -->
+
+                    <article class="skill-card">
+
+                        <span class="skill-icon">DB</span>
+
+                        <h3>Database Management</h3>
+
+                        <p>
+
+                            Working with relational databases
+                            and SQL-based data retrieval.
+
+                        </p>
+
+                        <div class="tags">
+
+                            <span>MySQL</span>
+
+                            <span>SQL Queries</span>
+
+                            <span>RDBMS</span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Data Science -->
+
+                    <article class="skill-card">
+
+                        <span class="skill-icon">DS</span>
+
+                        <h3>Data Science</h3>
+
+                        <p>
+
+                            Exploring data analysis,
+                            classification and model evaluation.
+
+                        </p>
+
+                        <div class="tags">
+
+                            <span>Data Analysis</span>
+
+                            <span>Model Evaluation</span>
+
+                            <span>Recall</span>
+
+                            <span>ROC-AUC</span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Tools -->
+
+                    <article class="skill-card">
+
+                        <span class="skill-icon">IDE</span>
+
+                        <h3>Tools & Platforms</h3>
+
+                        <p>
+
+                            Tools for coding, experimentation
+                            and project development.
+
+                        </p>
+
+                        <div class="tags">
+
+                            <span>Google Colab</span>
+
+                            <span>Jupyter Notebook</span>
+
+                            <span>Visual Studio Code</span>
+
+                            <span>GitHub</span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             PROFESSIONAL EXPERIENCE
+        ============================== -->
+
+        <section id="experience">
+
+            <div class="container">
+
+                <p class="section-label">
+
+                    Professional Experience
+
+                </p>
+
+                <h2 class="section-title">
+
+                    Learning in practice.
+
+                </h2>
+
+                <article class="experience-card">
+
+                    <div>
+
+                        <p class="date">
+
+                            April 2026 – May 2026
+
+                        </p>
+
+                        <h3>AI/ML Trainee</h3>
+
+                        <p class="organisation">
+
+                            ICT Academy of Kerala
+
+                        </p>
+
+                        <div class="tags">
+
+                            <span>Team Project</span>
+
+                            <span>Machine Learning</span>
+
+                            <span>Data Science</span>
+
+                        </div>
+
+                    </div>
+
+                    <ul>
+
+                        <li>
+
+                            Completed an AI/ML training
+                            programme and applied machine
+                            learning concepts to a practical
+                            team project.
+
+                        </li>
+
+                        <li>
+
+                            Built a COVID-19 patient mortality
+                            prediction model using a Kaggle
+                            dataset of approximately one
+                            million patient records.
+
+                        </li>
+
+                        <li>
+
+                            Trained and evaluated a Random
+                            Forest Classifier.
+
+                        </li>
+
+                        <li>
+
+                            Achieved a recall of 0.930 and
+                            an ROC-AUC of approximately 0.954.
+
+                        </li>
+
+                        <li>
+
+                            Prepared project documentation,
+                            presentation slides and a Jupyter
+                            Notebook for submission.
+
+                        </li>
+
+                        <li>
+
+                            Collaborated with team members
+                            under faculty guidance.
+
+                        </li>
+
+                    </ul>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             PROJECTS
+        ============================== -->
+
+        <section class="alternate" id="projects">
+
+            <div class="container">
+
+                <p class="section-label">
+
+                    My Projects
+
+                </p>
+
+                <h2 class="section-title">
+
+                    Selected work.
+
+                </h2>
+
+                <p class="section-description">
+
+                    Academic projects and practical
+                    assignments that demonstrate my
+                    technical knowledge and learning.
+
+                </p>
+
+                <div class="projects-grid">
+
+
+                    <!-- COVID-19 Machine Learning Project -->
+
+                    <article class="project-card">
+
+                        <div class="project-visual ml-visual">
+
+                            <h3 class="visual-title">
+
+                                Random Forest Model Results
+
+                            </h3>
+
+                            <div class="metric">
+
+                                <div class="metric-heading">
+
+                                    <span>Recall</span>
+
+                                    <strong>93.0%</strong>
+
+                                </div>
+
+                                <div class="progress-bar">
+
+                                    <div class="recall-bar"></div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="metric">
+
+                                <div class="metric-heading">
+
+                                    <span>ROC-AUC</span>
+
+                                    <strong>≈ 0.954</strong>
+
+                                </div>
+
+                                <div class="progress-bar">
+
+                                    <div class="auc-bar"></div>
+
+                                </div>
+
+                            </div>
+
+                            <small>
+
+                                Approximately 1 million
+                                patient records · Team project
+
+                            </small>
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <p class="project-category">
+
+                                MACHINE LEARNING · 2026
+
+                            </p>
+
+                            <h3>
+
+                                COVID-19 Mortality Prediction
+
+                            </h3>
+
+                            <p class="project-description">
+
+                                Developed and evaluated a Random
+                                Forest classification model to
+                                predict COVID-19 patient mortality
+                                using approximately one million
+                                patient records.
+
+                                Model performance was evaluated
+                                using recall and ROC-AUC.
+
+                            </p>
+
+                            <div class="tags">
+
+                                <span>Python</span>
+
+                                <span>Scikit-learn</span>
+
+                                <span>Random Forest</span>
+
+                                <span>Jupyter Notebook</span>
+
+                                <span>Google Colab</span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- HydraSmart Project -->
+
+                    <article class="project-card">
+
+                        <div class="project-visual hydration-visual">
+
+                            <svg class="water-icon"
+                                 viewBox="0 0 64 64"
+                                 role="img"
+                                 aria-label="Water drop">
+
+                                <path
+                                    d="M32 5C26 15 13 30 13 41a19 19 0 0 0 38 0C51 30 38 15 32 5Z"
+                                    fill="#147a8e"/>
+
+                                <path
+                                    d="M22 41c0 6 4 10 10 11"
+                                    fill="none"
+                                    stroke="#e1f1f4"
+                                    stroke-width="3"
+                                    stroke-linecap="round"/>
+
+                            </svg>
+
+                            <h3>HydraSmart</h3>
+
+                            <p>Smart Hydration Tracker</p>
+
+                            <div class="water-preview">
+
+                                <small>Example Daily Progress</small>
+
+                                <strong>1.5 / 2 L</strong>
+
+                                <div class="water-progress">
+
+                                    <div></div>
+
+                                </div>
+
+                                <small>Illustrative interface</small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <p class="project-category">
+
+                                WEB APPLICATION · 2026–2027
+
+                            </p>
+
+                            <h3>
+
+                                HydraSmart – Smart Hydration
+
+                            </h3>
+
+                            <p class="project-description">
+
+                                Developed a web-based application
+                                for monitoring daily water
+                                consumption.
+
+                                Designed personalised hydration
+                                goals based on user information
+                                and enabled users to record
+                                daily water intake and track
+                                hydration progress.
+
+                            </p>
+
+                            <div class="tags">
+
+                                <span>HTML</span>
+
+                                <span>CSS</span>
+
+                                <span>JavaScript</span>
+
+                                <span>Python</span>
+
+                                <span>MySQL</span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- ==============================
+                     TECHNICAL ASSIGNMENTS
+                ============================== -->
+
+                <h2 class="assignment-title">
+
+                    Technical Assignment Projects
+
+                </h2>
+
+                <div class="assignment-grid">
+
+
+                    <!-- HTML Assignment -->
+
+                    <article class="assignment-card">
+
+                        <span class="technology">
+
+                            HTML
+
+                        </span>
+
+                        <h3>
+
+                            Semantic Cooking Blog
+
+                        </h3>
+
+                        <p>
+
+                            Improved recipe accessibility
+                            and structure by replacing
+                            generic HTML elements with
+                            semantic elements, helping screen
+                            readers and search engines
+                            understand recipe content.
+
+                        </p>
+
+                        <div class="tags">
+
+                            <span>HTML5</span>
+
+                            <span>Semantic HTML</span>
+
+                            <span>Accessibility</span>
+
+                            <span>SEO</span>
+
+                        </div>
+
+                        <a href="https://jenitcissyjoseph12-glitch.github.io/semantic-cooking-blog/"
+                           class="project-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View Live Website ↗
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- CSS Assignment -->
+
+                    <article class="assignment-card">
+
+                        <span class="technology">
+
+                            CSS
+
+                        </span>
+
+                        <h3>
+
+                            Responsive Pricing Cards
+
+                        </h3>
+
+                        <p>
+
+                            Designed a professional responsive
+                            pricing page that prevents horizontal
+                            overflow on mobile phones and
+                            maintains equal-height pricing
+                            cards on desktop screens.
+
+                        </p>
+
+                        <div class="tags">
+
+                            <span>CSS3</span>
+
+                            <span>CSS Grid</span>
+
+                            <span>Flexbox</span>
+
+                            <span>Media Queries</span>
+
+                        </div>
+
+                        <a href="https://jenitcissyjoseph12-glitch.github.io/responsive-pricing-cards/"
+                           class="project-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View Live Website ↗
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- SQL Assignment -->
+
+                    <article class="assignment-card">
+
+                        <span class="technology">
+
+                            SQL
+
+                        </span>
+
+                        <h3>
+
+                            Inventory Stock Management
+
+                        </h3>
+
+                        <p>
+
+                            Developed SQL queries to produce
+                            a daily list of active products
+                            whose stock falls below their
+                            reorder thresholds, sorted by
+                            restocking urgency.
+
+                        </p>
+
+                        <div class="tags">
+
+                            <span>SQL</span>
+
+                            <span>MySQL</span>
+
+                            <span>Data Filtering</span>
+
+                            <span>Inventory Management</span>
+
+                        </div>
+
+                        <a href="https://github.com/jenitcissyjoseph12-glitch/inventory-stock-management"
+                           class="project-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View GitHub Repository ↗
+
+                        </a>
+
+                    </article>
+
+
+                    <!-- Prompt Engineering Assignment -->
+
+                    <article class="assignment-card">
+
+                        <span class="technology">
+
+                            PROMPT ENGINEERING
+
+                        </span>
+
+                        <h3>
+
+                            AI Meeting Summarizer
+
+                        </h3>
+
+                        <p>
+
+                            Developed a structured prompting
+                            approach for summarising meeting
+                            notes into separate decisions,
+                            open questions and actionable
+                            tasks instead of long,
+                            unstructured paragraphs.
+
+                        </p>
+
+                        <div class="tags">
+
+                            <span>Prompt Engineering</span>
+
+                            <span>Generative AI</span>
+
+                            <span>Structured Output</span>
+
+                        </div>
+
+                        <a href="https://github.com/jenitcissyjoseph12-glitch/ai-meeting-summarizer"
+                           class="project-link"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            View GitHub Repository ↗
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             EDUCATION
+        ============================== -->
+
+        <section id="education">
+
+            <div class="container">
+
+                <p class="section-label">
+
+                    Education
+
+                </p>
+
+                <h2 class="section-title">
+
+                    Academic journey.
+
+                </h2>
+
+                <div class="education-grid">
+
+
+                    <!-- Degree -->
+
+                    <article class="education-card">
+
+                        <span class="date">
+
+                            2024 – 2027
+
+                        </span>
+
+                        <div>
+
+                            <h3>
+
+                                B.Sc. Computer Science
+
+                            </h3>
+
+                            <p>
+
+                                Assumption College (Autonomous)
+
+                            </p>
+
+                            <p>
+
+                                Specialisation in Data Science
+
+                            </p>
+
+                        </div>
+
+                        <span class="status">
+
+                            Pursuing
+
+                        </span>
+
+                    </article>
+
+
+                    <!-- Class XII -->
+
+                    <article class="education-card">
+
+                        <span class="date">
+
+                            2023 – 2024
+
+                        </span>
+
+                        <div>
+
+                            <h3>
+
+                                Higher Secondary Education
+                                · Class XII
+
+                            </h3>
+
+                            <p>Kerala State Board</p>
+
+                        </div>
+
+                        <span class="grade">
+
+                            84%
+
+                        </span>
+
+                    </article>
+
+
+                    <!-- Class X -->
+
+                    <article class="education-card">
+
+                        <span class="date">
+
+                            2021 – 2022
+
+                        </span>
+
+                        <div>
+
+                            <h3>
+
+                                Secondary Education · Class X
+
+                            </h3>
+
+                            <p>
+
+                                Central Board of Secondary
+                                Education (CBSE)
+
+                            </p>
+
+                        </div>
+
+                        <span class="grade">
+
+                            72%
+
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             CERTIFICATIONS
+        ============================== -->
+
+        <section class="alternate" id="certifications">
+
+            <div class="container">
+
+                <p class="section-label">
+
+                    Certifications
+
+                </p>
+
+                <h2 class="section-title">
+
+                    Continuous learning.
+
+                </h2>
+
+                <p class="section-description">
+
+                    Certifications that reflect my
+                    commitment to developing technical
+                    knowledge and professional skills.
+
+                </p>
+
+                <div class="certificate-grid">
+
+
+                    <!-- Certificate 1 -->
+
+                    <article class="certificate-card">
+
+                        <span class="certificate-icon">✓</span>
+
+                        <div>
+
+                            <h3>
+
+                                Foundations of AI-Based
+                                Web Development
+
+                            </h3>
+
+                            <p>
+
+                                Department of Computer Science,
+                                Assumption College
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Certificate 2 -->
+
+                    <article class="certificate-card">
+
+                        <span class="certificate-icon">✓</span>
+
+                        <div>
+
+                            <h3>
+
+                                Machine Learning & Deep Learning
+
+                            </h3>
+
+                            <p>
+
+                                TRETSEC Technologies
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Certificate 3 -->
+
+                    <article class="certificate-card">
+
+                        <span class="certificate-icon">✓</span>
+
+                        <div>
+
+                            <h3>
+
+                                Robotics and IoT
+
+                            </h3>
+
+                            <p>
+
+                                Evershine iHub School of Learning
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Certificate 4 -->
+
+                    <article class="certificate-card">
+
+                        <span class="certificate-icon">✓</span>
+
+                        <div>
+
+                            <h3>
+
+                                Data Science Toolkit
+
+                            </h3>
+
+                            <p>
+
+                                Department of Computer Science,
+                                Assumption College
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Certificate 5 -->
+
+                    <article class="certificate-card">
+
+                        <span class="certificate-icon">✓</span>
+
+                        <div>
+
+                            <h3>
+
+                                AI/ML Training
+
+                            </h3>
+
+                            <p>
+
+                                ICT Academy of Kerala
+
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             CONTACT SECTION
+        ============================== -->
+
+        <section class="contact" id="contact">
+
+            <div class="container contact-grid">
+
+                <div>
+
+                    <p class="section-label">
+
+                        Get In Touch
+
+                    </p>
+
+                    <h2>Let's connect.</h2>
+
+                    <p class="contact-description">
+
+                        I am open to entry-level opportunities,
+                        collaborations and new learning
+                        experiences in technology and data science.
+
+                        Feel free to connect with me.
+
+                    </p>
+
+                    <button class="btn btn-secondary print-button"
+                            id="printButton"
+                            type="button">
+
+                        Save Portfolio as PDF
+
+                    </button>
+
+                </div>
+
+                <div class="contact-links">
+
+
+                    <!-- Email -->
+
+                    <a href="mailto:jenitcissyjoseph10@gmail.com"
+                       class="contact-card">
+
+                        <div>
+
+                            <h3>Email</h3>
+
+                            <p>
+
+                                jenitcissyjoseph10@gmail.com
+
+                            </p>
+
+                        </div>
+
+                        <span class="contact-arrow">↗</span>
+
+                    </a>
+
+
+                    <!-- LinkedIn -->
+
+                    <a href="https://linkedin.com/in/jenit-cisy-joseph-717420310"
+                       class="contact-card"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div>
+
+                            <h3>LinkedIn</h3>
+
+                            <p>
+
+                                Connect with me on LinkedIn
+
+                            </p>
+
+                        </div>
+
+                        <span class="contact-arrow">↗</span>
+
+                    </a>
+
+
+                    <!-- GitHub -->
+
+                    <a href="https://github.com/jenitcissyjoseph12-glitch"
+                       class="contact-card"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <div>
+
+                            <h3>GitHub</h3>
+
+                            <p>
+
+                                Explore my repositories
+
+                            </p>
+
+                        </div>
+
+                        <span class="contact-arrow">↗</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==============================
+         FOOTER
+    ============================== -->
+
+    <footer>
+
+        <div class="container footer-content">
+
+            <p>
+
+                &copy; <span id="year">2027</span>
+                Jenit Cisy Joseph
+
+            </p>
+
+            <a href="#home">
+
+                Back to Top ↑
+
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    ============================== -->
+
+    <script>
+
+        // Mobile Navigation
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+
+        function closeMenu() {
+
+            navLinks.classList.remove("active");
+
+            menuToggle.textContent = "☰";
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                "Open navigation"
+            );
+
+        }
+
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen =
+                navLinks.classList.toggle("active");
+
+            menuToggle.textContent =
+                isOpen ? "✕" : "☰";
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close navigation"
+                    : "Open navigation"
+            );
+
+        });
+
+
+        // Close menu after selecting a section
+
+        document.querySelectorAll(".nav-links a")
+            .forEach(function (link) {
+
+                link.addEventListener(
+                    "click",
+                    closeMenu
+                );
+
+            });
+
+
+        // Close navigation using Escape key
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                closeMenu();
+
+            }
+
+        });
+
+
+        // Reset mobile navigation on desktop
+
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth > 800) {
+
+                closeMenu();
+
+            }
+
+        });
+
+
+        // Save Portfolio as PDF
+
+        const printButton =
+            document.getElementById("printButton");
+
+        printButton.addEventListener("click", function () {
+
+            window.print();
+
+        });
+
+
+        // Automatic Copyright Year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+
+</html>
